@@ -1,0 +1,937 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  background-color: #121212;
+  color: #e8eff9;
+  font-size: 16px;
+  line-height: 140%;
+  overflow-x: hidden; /* Запобігає горизонтальній прокрутці */
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 2. ТИПОГРАФІКА */
+h1 {
+  margin: 0;
+  margin-top: 40px;
+  font-weight: 800;
+  font-style: Italic;
+  font-size: 48px;
+  line-height: 100%;
+  letter-spacing: -1.5px;
+  vertical-align: middle;
+}
+
+/* 3. МЕНЮ (Мобільне на основі :target) */
+.menu {
+  position: fixed; /* Змінено на fixed для надійності */
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 100;
+  transform: translateX(-100%);
+  transition: transform 500ms;
+  background-color: #121212;
+  padding: 40px 80px;
+  height: 100vh;
+}
+
+.menu:target {
+  transform: translateX(0%);
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+/* 4. ШАПКА ТА ХЕДЕР */
+header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 80px;
+  height: 100vh;
+  background-image:
+    linear-gradient(to bottom, rgba(18, 18, 18, 0) 70%, #121212 100%),
+    url(images/Header.webp);
+  background-size: cover;
+  background-position: top center;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap; /* Забороняє їм ставати один під одним */
+  max-width: 100%;
+}
+
+.open-order-btn-header {
+  height: 40px; /* Фіксована висота */
+  display: flex; /* Щоб текст всередині теж був по центру */
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px; /* Відступи тільки з боків */
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px; /* Або 20px, якщо хочеш округлу */
+  background-color: #e8eff9;
+  color: #121212;
+  text-decoration: none;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.open-order-btn-header:hover {
+  background-color: #fff;
+  transform: scale(1.05);
+}
+
+@media (max-width: 480px) {
+  .open-order-btn-header {
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+  .header-actions {
+    gap: 10px;
+  }
+}
+
+.header-top,
+.body-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-top img,
+.body-top img {
+  height: 120px;
+  width: auto;
+  object-fit: contain;
+}
+
+.menu-button,
+.menu-button-close {
+  height: 40px; /* Така ж висота, як у кнопки */
+  width: 40px; /* Робимо її квадратною */
+  display: block;
+  background-image: url(images/icon-burger-menu.webp);
+  background-size: 40px; /* Розмір самої іконки всередині квадрата */
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+  border: none;
+  margin: 0;
+}
+
+.menu-button {
+  background-image: url(images/icon-burger-menu.webp);
+}
+.menu-button:hover {
+  background-image: url(images/icon-burger-menu-hover.webp);
+}
+.menu-button-close {
+  background-image: url(images/icon-close.webp);
+  margin-top: 15px;
+}
+
+main {
+  padding: 120px 80px;
+  background-color: #121212;
+  -webkit-mask-image: linear-gradient(to bottom, black 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 95%, transparent 100%);
+}
+
+.recomended-title,
+.categories-title {
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 48px;
+  letter-spacing: -1.5px;
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.product-photo {
+  width: 100%;
+  margin-bottom: 32px;
+}
+.product-title {
+  margin-top: 32px;
+  font-weight: 700;
+  display: inline-block; /* Щоб лінія не виходила за межі тексту */
+
+  /* Налаштування товстої лінії */
+  border-bottom: 1.5px solid #e8eff9; /* 4px — це товщина, можна поставити 5px або 6px */
+
+  /* Відступ лінії від тексту */
+  padding-bottom: 2.5px;
+
+  /* Робимо лінію трохи м'якшою на кутах (опціонально) */
+  border-radius: 2px;
+
+  line-height: 1.1;
+}
+.product-description {
+  margin-top: 8px;
+}
+.product-price {
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.category {
+  margin-top: 64px;
+}
+.photos {
+  display: flex;
+  justify-content: space-between;
+  gap: 2%;
+}
+.photo-wide {
+  width: 66%;
+}
+.photo-square {
+  width: 32%;
+}
+.category-title {
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 120px;
+}
+
+.benefits-title {
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 48px;
+  margin: 0;
+}
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  font-weight: 700;
+}
+.benefits-description {
+  font-size: 16px;
+  line-height: 27px;
+  font-weight: 400;
+}
+
+.open-order-btn {
+  display: inline-block;
+  padding: 18px 40px;
+  background-color: #e8eff9;
+  color: #121212;
+  text-decoration: none;
+  font-weight: 800;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(232, 239, 249, 0.2);
+}
+
+.open-order-btn:hover {
+  transform: translateY(-3px);
+  background-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(232, 239, 249, 0.4);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9); /* Темний фон */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000; /* Поверх усього */
+
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.modal-overlay:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #1e1e1e;
+  padding: 40px;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 20px;
+  position: relative;
+  border: 1px solid #333;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 35px;
+  color: #fff;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.contact-link {
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+.contact-link:hover {
+  opacity: 0.7;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: #e8eff9;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  background: #121212;
+  border: 1px solid #444;
+  color: #fff;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 15px;
+  background: #e8eff9;
+  color: #121212;
+  border: none;
+  border-radius: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Оновлений контейнер каруселі */
+.carousel-3d-container {
+  perspective: 1200px; /* Трохи збільшив для кращого 3D */
+  width: 100%;
+  max-width: 600px;
+  height: 400px; /* Зменшив висоту, щоб не було великих дирок */
+  margin: 10px auto 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible; /* Щоб бокові фото не обрізалися */
+}
+
+.carousel-3d-track {
+  position: relative;
+  width: 300px; /* Оптимальна ширина для головного фото */
+  height: 300px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* Більш плавна анімація */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  cursor: pointer; /* Робимо курсор-ручку */
+  backface-visibility: hidden;
+}
+
+/* Головне фото по центру */
+.slide.active {
+  transform: translate3d(0, 0, 150px); /* Виносимо вперед */
+  z-index: 10;
+  opacity: 1;
+  filter: blur(0);
+  cursor: default; /* На активному фото курсор звичайний */
+}
+
+/* Фото праворуч */
+.slide.next {
+  transform: translate3d(180px, 0, -100px) rotateY(-30deg) scale(0.8);
+  z-index: 5;
+  opacity: 0.6;
+  filter: blur(2px); /* Додаємо легке розмиття для глибини */
+}
+
+/* Фото ліворуч */
+.slide.prev {
+  transform: translate3d(-180px, 0, -100px) rotateY(30deg) scale(0.8);
+  z-index: 5;
+  opacity: 0.6;
+  filter: blur(2px);
+}
+
+/* Ховаємо далекі фото */
+.slide.far {
+  transform: translate3d(0, 0, -300px) scale(0.5);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none; /* Щоб не можна було клікнути на невидиме */
+}
+
+/* 7. ФУТЕР */
+footer {
+  position: sticky;
+  bottom: 0;
+  z-index: -1;
+  height: 460px;
+  background-image:
+    linear-gradient(to top, rgba(18, 18, 18, 0) 70%, #121212 100%),
+    url(images/Footer.webp);
+  background-size: cover;
+  background-position: top center;
+  color: #fff;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 20px;
+  text-align: center;
+}
+
+/* ПЛАНШЕТИ (до 1024px) */
+@media (max-width: 1024px) {
+  header,
+  .menu,
+  main {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  .products {
+    grid-template-columns: 1fr 1fr;
+  }
+  main {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+
+/* Контейнер, де лежить логотип і кнопка в меню */
+.body-top {
+  display: flex;
+  justify-content: space-between; /* Розносить лого вліво, кнопку вправо */
+  align-items: center;
+  padding: 20px;
+  position: relative;
+}
+
+.laser-logo {
+  position: absolute;
+  top: 15px; /* Відступ від верху */
+  left: 15px; /* Відступ від лівого краю */
+  width: 120px; /* Тут регулюйте ширину логотипа (зробив меншим) */
+  height: auto; /* Пропорції збережуться автоматично */
+  z-index: 1000;
+}
+
+.menu-button-close {
+  width: 40px;
+  height: 40px;
+  display: block;
+  position: fixed;
+  top: 15px; /* Той самий відступ, що й у логотипа для симетрії */
+  right: 15px; /* ПРИТИСКАЄМО ДО ПРАВОГО КРАЮ */
+  z-index: 1000;
+
+  background-image: url(images/icon-close.webp);
+  background-size: 24px;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+  border: none;
+}
+
+.menu-button-close:hover {
+  opacity: 0.7;
+}
+
+.header-bottom {
+  padding-bottom: 0px !important;
+}
+
+.service-page {
+  margin-top: -20px;
+}
+.container {
+  text-align: center; /* Центрує текст h1 та кнопку */
+  padding: 0 20px; /* Відступи, щоб текст не лип до країв на телефонах */
+}
+
+/* Налаштування для заголовка */
+.container h1 {
+  margin-top: 30px; /* Відступ від каруселі */
+  margin-bottom: 15px;
+  display: block; /* Гарантуємо, що це блочний елемент */
+}
+
+/* Налаштування для опису */
+.service-description {
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.8; /* Великий інтервал — ознака дорогого дизайну */
+  color: #a0a0a0; /* Спокійний сірий */
+  max-width: 650px;
+  margin: 30px auto;
+  text-align: center;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.carousel-3d-container {
+  perspective: 1000px; /* Створює глибину сцени */
+  width: 100%;
+  max-width: 600px;
+  height: 600px;
+  margin: 10px auto 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-3d-track {
+  position: relative;
+  width: 450px; /* Ширина головного фото */
+  height: 450px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  transition: all 0.6s ease-in-out;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Головне фото по центру */
+.slide.active {
+  transform: translate3d(0, 0, 100px);
+  z-index: 10;
+  opacity: 1;
+}
+
+/* Фото праворуч (зсунуте і розгорнуте) */
+.slide.next {
+  transform: translate3d(120px, 0, -50px) rotateY(-25deg);
+  z-index: 5;
+  opacity: 0.6;
+}
+
+/* Фото ліворуч (зсунуте і розгорнуте) */
+.slide.prev {
+  transform: translate3d(-120px, 0, -50px) rotateY(25deg);
+  z-index: 5;
+  opacity: 0.6;
+}
+
+/* Всі інші фото (ховаємо за спину) */
+.slide.far {
+  transform: translate3d(0, 0, -150px);
+  opacity: 0;
+  z-index: 1;
+}
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #444; /* Колір неактивних кружечків */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background-color: #e8eff9; /* Колір активного кружечка (ваш світлий колір) */
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(232, 239, 249, 0.5);
+}
+
+/* Секція відгуків */
+.reviews-section {
+  padding: 60px 20px;
+}
+
+.reviews-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+/* Картка відгуку */
+.review-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.review-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: #e8eff9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Шапка картки */
+.review-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.user-avatar {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #e8eff9, #a3b8d7);
+  color: #121212;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.user-name {
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.review-date {
+  color: #888;
+  font-size: 12px;
+}
+
+.platform-icon {
+  font-weight: 900;
+  color: rgba(232, 239, 249, 0.3);
+}
+
+/* Текст та зірки */
+.review-text {
+  color: #ccc;
+  line-height: 1.6;
+  font-size: 14px;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.stars {
+  color: #ffd700; /* Золотий колір зірок */
+  letter-spacing: 2px;
+}
+
+/* Кнопка "Залишити відгук" */
+.review-action {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.leave-review-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border: 1px solid #e8eff9;
+  color: #e8eff9;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.leave-review-btn:hover {
+  background: #e8eff9;
+  color: #121212;
+}
+
+@media (max-width: 1024px) {
+  header,
+  .menu,
+  main {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .product-title {
+    display: inline-block; /* Щоб лінія не виходила за межі тексту */
+
+    /* Налаштування товстої лінії */
+    border-bottom: 1.5px solid #e8eff9; /* 4px — це товщина, можна поставити 5px або 6px */
+
+    /* Відступ лінії від тексту */
+    padding-bottom: 2.5px;
+
+    /* Робимо лінію трохи м'якшою на кутах (опціонально) */
+    border-radius: 2px;
+
+    line-height: 1.1;
+  }
+}
+main {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+@media (max-width: 600px) {
+  /* 1. Глобальні налаштування */
+  body,
+  html {
+    overflow-x: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  /* 2. Текст та заголовки */
+  h1 {
+    margin: 0;
+    margin-top: 40px;
+    font-weight: 800;
+    font-style: Italic;
+    font-size: 30px;
+    line-height: 100%;
+    letter-spacing: -1.5px;
+    vertical-align: middle;
+    margin-bottom: 60px;
+  }
+
+  .text1 {
+    font-family: "Inter", sans-serif;
+    font-style: normal !important; /* Прибираємо курсив */
+    font-weight: 700;
+    font-size: 28px; /* Трохи менше, щоб виглядало акуратніше */
+    line-height: 1.1;
+    letter-spacing: 1px; /* Додаємо повітря між літерами */
+    color: #ffffff;
+    text-transform: uppercase;
+    margin: 0;
+    text-align: center;
+  }
+
+  .container h1 {
+    font-size: 24px !important;
+    margin-top: 90px !important;
+    line-height: 1.2;
+  }
+
+  /* 3. Кнопка "Швидке замовлення" та Бургер */
+  .open-order-btn-header {
+    white-space: nowrap !important;
+    font-size: 10px !important;
+    padding: 0 10px !important;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu-button {
+    width: 36px;
+    height: 36px;
+    background-size: 28px;
+    flex-shrink: 0;
+  }
+
+  /* 4. Списки (Контакти/Переваги) - ВИПРАВЛЕННЯ ОБРІЗАННЯ */
+  .benefits {
+    display: block !important; /* Міняємо grid на block, щоб текст не стискався в колонки */
+    width: 100%;
+  }
+
+  .benefits-list {
+    padding: 0 !important;
+    margin: 20px 0 !important;
+    list-style: none;
+    width: 100%;
+  }
+
+  .benefits-list li {
+    font-size: 15px !important; /* Трохи менший шрифт для гарантії */
+    line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    margin-bottom: 12px;
+    text-align: left;
+    white-space: normal; /* Дозволяємо перенос тексту */
+  }
+
+  .benefits-content {
+    padding: 0 5px; /* Мінімальний відступ */
+    width: 100%;
+  }
+
+  .body-top img,
+  .header-top img {
+    height: 70px !important; /* Робимо вдвічі меншим */
+  }
+
+  .carousel-3d-container {
+    height: 300px;
+  }
+  .carousel-3d-track {
+    width: 220px;
+    height: 220px;
+  }
+  .slide.next {
+    transform: translate3d(80px, 0, -80px) rotateY(-25deg) scale(0.75);
+  }
+  .slide.prev {
+    transform: translate3d(-80px, 0, -80px) rotateY(25deg) scale(0.75);
+  }
+
+  .products {
+    grid-template-columns: 1fr !important;
+    gap: 30px;
+  }
+  .product-title {
+    display: inline-block; /* Щоб лінія не виходила за межі тексту */
+
+    /* Налаштування товстої лінії */
+    border-bottom: 1.5px solid #e8eff9; /* 4px — це товщина, можна поставити 5px або 6px */
+
+    /* Відступ лінії від тексту */
+    padding-bottom: 2.5px;
+
+    /* Робимо лінію трохи м'якшою на кутах (опціонально) */
+    border-radius: 2px;
+
+    line-height: 1.1;
+  }
+
+  /* 6. Футер та Опис (Тепер вони працюватимуть) */
+  footer {
+    height: 280px !important;
+    position: relative; /* Щоб не перекривав контент на мобілці */
+  }
+
+  .reviews-section {
+    padding: 40px 15px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Центрує все всередині секції */
+    overflow: hidden; /* Обрізає все, що вилазить */
+  }
+  .reviews-container {
+    /* Міняємо сітку на одну колонку */
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    margin: 20px 0 !important;
+    padding: 0 !important;
+  }
+
+  .review-card {
+    /* Гарантуємо, що картка не ширша за екран */
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 15px;
+    box-sizing: border-box; /* Важливо, щоб padding не розширював картку */
+  }
+
+  .service-description {
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    line-height: 1.3; /* Великий інтервал — ознака дорогого дизайну */
+    color: #a0a0a0; /* Спокійний сірий */
+    max-width: 650px;
+    margin: 30px auto;
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+  .logo {
+    width: 10px; /* Тут можна поставити 70px або 80px, щоб він став компактнішим */
+    top: 10px; /* Можна трохи зменшити відступ від краю */
+    left: 10px;
+  }
+}
